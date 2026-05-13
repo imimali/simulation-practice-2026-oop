@@ -18,6 +18,9 @@ class UI:public QWidget {
     std::vector<Skirt> displayedSkirts;
     QListWidget* skirtsList = new QListWidget;
     QPushButton* rentButton = new QPushButton("Rent skirt");
+    QPushButton* sortBySizeButton = new QPushButton("Sort by size");
+    QPushButton* sortByPriceButton = new QPushButton("Sort by price");
+    QPushButton* unsortedButton = new QPushButton("Unsorted");
 public:
     UI(Service& service):service{service} {
         auto* mainLayout = new QHBoxLayout(this);
@@ -26,6 +29,9 @@ public:
         mainLayout->addLayout(buttonsLayout);
 
         buttonsLayout->addWidget(rentButton);
+        buttonsLayout->addWidget(sortBySizeButton);
+        buttonsLayout->addWidget(sortByPriceButton);
+        buttonsLayout->addWidget(unsortedButton);
         connect();
 
 
@@ -51,6 +57,17 @@ public:
                 QMessageBox::warning(this,"Could not rent","Skirt unavailable");
             }
         });
+
+        QObject::connect(sortByPriceButton,&QPushButton::clicked,[this]() {
+            populateList(service.sortSkirtsByPrice());
+        });
+
+        QObject::connect(sortBySizeButton,&QPushButton::clicked,[this]() {
+            populateList(service.sortSkirtsBySize());
+        });
+        QObject::connect(unsortedButton,&QPushButton::clicked,[this]() {
+            populateList(service.getAll());
+        });
     }
 
     int getSelectedIndex() {
@@ -67,7 +84,9 @@ public:
         for (const Skirt& skirt:displayedSkirts) {
             std::string availability=skirt.isAvailable()?"available":"unavailable";
             std::string displayText = skirt.getDescription()+" "+ skirt.getSize()+" $"+std::to_string(skirt.getPrice())+" "+availability;
-            skirtsList->addItem(new QListWidgetItem(QString::fromStdString(displayText)));
+            auto*item = new QListWidgetItem(QString::fromStdString(displayText));
+            item->setBackground(skirt.isAvailable()?Qt::green:Qt::red);
+            skirtsList->addItem(item);
         }
 
     }

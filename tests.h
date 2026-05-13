@@ -55,7 +55,17 @@ void testServiceRentSkirt() {
     }catch (std::runtime_error& e) {
         assert(std::string(e.what())=="Trying to rent an unavailable skirt");
     }
+}
 
+void testServiceSort() {
+    Repository repo("testSkirts.txt");
+    Service service{repo};
+    auto sortedByPrice = service.sortSkirtsByPrice();
+    assert(sortedByPrice.at(0).getID()==2);
+    assert(sortedByPrice.at(1).getID()==1);
+    auto sortedBySize = service.sortSkirtsBySize();
+    assert(sortedBySize.at(0).getID()==2);
+    assert(sortedBySize.at(1).getID()==1);
 }
 void testAll() {
     testDomain();
@@ -63,5 +73,6 @@ void testAll() {
     testServiceGetAll();
     testRepoFindById();
     testServiceRentSkirt();
+    testServiceSort();
 }
 #endif //SIMULATION_PRACTICE_2026_OOP_TESTS_H
