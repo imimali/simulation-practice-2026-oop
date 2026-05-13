@@ -14,7 +14,12 @@ find_package(Qt6 COMPONENTS
         Widgets
         REQUIRED)
 
-add_executable(simulation_practice_2026_oop main.cpp)
+add_executable(simulation_practice_2026_oop main.cpp
+        skirt.h
+        tests.h
+        repo.h
+        service.h
+        ui.h)
 target_link_libraries(simulation_practice_2026_oop
         Qt::Core
         Qt::Gui
