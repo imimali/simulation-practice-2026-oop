@@ -36,9 +36,32 @@ void testServiceGetAll() {
     Skirt skirt2=service.getAll().at(1);
     assert(skirt2.getID()==2);
 }
+
+void testRepoFindById() {
+    Repository repo("testSkirts.txt");
+    auto fist = repo.getAll().at(0);
+    assert(fist.getID()==repo.findById(1).getID());
+}
+
+void testServiceRentSkirt() {
+    Repository repo("testSkirts.txt");
+    Service service{repo};
+    service.rentSkirt(1);
+    auto skirt = repo.getAll().at(0);
+    assert(!skirt.isAvailable());
+    try {
+        service.rentSkirt(2);
+        assert(false);
+    }catch (std::runtime_error& e) {
+        assert(std::string(e.what())=="Trying to rent an unavailable skirt");
+    }
+
+}
 void testAll() {
     testDomain();
     testRepoGetAll();
     testServiceGetAll();
+    testRepoFindById();
+    testServiceRentSkirt();
 }
 #endif //SIMULATION_PRACTICE_2026_OOP_TESTS_H

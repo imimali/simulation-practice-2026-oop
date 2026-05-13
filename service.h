@@ -15,5 +15,13 @@ public:
     std::vector<Skirt> getAll() {
         return repo.getAll();
     }
+
+    void rentSkirt(int id) {
+        Skirt& skirt = repo.findById(id);
+        if (!skirt.isAvailable()) {
+            throw std::runtime_error("Trying to rent an unavailable skirt");
+        }
+        skirt.setAvailability(false);
+    }
 };
 #endif //SIMULATION_PRACTICE_2026_OOP_SERVICE_H

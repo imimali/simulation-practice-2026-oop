@@ -28,6 +28,9 @@ public:
     const int getPrice() const { return price; }
     std::string getDescription()const { return description; }
     std::string getSize()const { return size; }
-    bool isAvailable(){return available;}
+    bool isAvailable()const {return available;}
+    void setAvailability(bool newAvailability) {
+        available=newAvailability;
+    }
 };
 #endif //SIMULATION_PRACTICE_2026_OOP_SKIRT_H

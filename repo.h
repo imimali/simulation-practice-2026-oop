@@ -8,6 +8,7 @@
 #include <vector>
 #include <fstream>
 #include <sstream>
+#include<algorithm>
 class Repository {
 private:
     std::vector<Skirt> elements;
@@ -46,6 +47,16 @@ public:
     }
 
     std::vector<Skirt> getAll(){return elements;}
+
+    Skirt& findById(int id) {
+        auto result = std::find_if(elements.begin(),elements.end(),[id](const Skirt&current) {
+            return current.getID()==id;
+        });
+        if (result==elements.end()) {
+            throw std::runtime_error("Element not found for id: "+std::to_string(id));
+        }
+        return *result;
+    }
 
 
 };
