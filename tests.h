@@ -50,7 +50,7 @@ void testServiceRentSkirt() {
     auto skirt = repo.getAll().at(0);
     assert(!skirt.isAvailable());
     try {
-        service.rentSkirt(2);
+        service.rentSkirt(1);
         assert(false);
     }catch (std::runtime_error& e) {
         assert(std::string(e.what())=="Trying to rent an unavailable skirt");
